@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { Card, Feedback } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth/current-user";
 
-import { MagicLinkForm } from "./magic-link-form";
+import { PasscodeForm } from "./passcode-form";
 import styles from "./sign-in.module.css";
 
 export const metadata: Metadata = {
@@ -41,20 +41,17 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
             Welcome back.
           </h1>
           <p className={styles.description}>
-            Enter your email address to get a one-time sign-in link.
+            Enter your email address to get a six-digit sign-in code.
           </p>
         </div>
 
         <Card className={styles.card}>
           {hasCallbackError ? (
             <Feedback title="That link has expired" tone="warning">
-              <p>
-                Sign-in links are single-use and time-limited. Request a fresh
-                link below to continue.
-              </p>
+              <p>Request a new sign-in code below to continue.</p>
             </Feedback>
           ) : null}
-          <MagicLinkForm />
+          <PasscodeForm />
         </Card>
 
         <p className={styles.privacy}>

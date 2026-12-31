@@ -15,8 +15,8 @@ vi.mock("@/lib/auth/current-user", () => ({
   getCurrentUser: vi.fn(),
 }));
 
-vi.mock("./magic-link-form", () => ({
-  MagicLinkForm: () => null,
+vi.mock("./passcode-form", () => ({
+  PasscodeForm: () => null,
 }));
 
 describe("sign-in page session handling", () => {
